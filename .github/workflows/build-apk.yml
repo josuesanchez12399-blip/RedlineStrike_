@@ -57,9 +57,11 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Generar APK Debug
+      - name: Actualizar Gradle para Java 27 y Generar APK Debug
         run: |
           cd android
+          sed -i 's/gradle-8.14.3-all.zip/gradle-9.8.0-bin.zip/g' gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/gradle-8.14.3-bin.zip/gradle-9.8.0-bin.zip/g' gradle/wrapper/gradle-wrapper.properties
           chmod +x gradlew
           ./gradlew assembleDebug
 
